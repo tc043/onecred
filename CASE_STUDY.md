@@ -100,4 +100,4 @@ B's mistakes sounded believable. It said a director "owns most of the company" w
 - **Gemini** labelled the same 24 companies separately, and wrote the summaries for B, C and C2.
 - **I** made the decisions in section 1, settled the last disagreement, did both blind reads and chose the final design.
 
-**Time spent:** [fill in your hours]
+**Time spent:** about 2 hours
