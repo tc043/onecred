@@ -1,0 +1,58 @@
+[
+ {
+  "registrationNumber": "SYN-001618",
+  "left": "a-template",
+  "right": "c-facts",
+  "pick": "left",
+  "preferred": "a-template"
+ },
+ {
+  "registrationNumber": "SYN-000785",
+  "left": "c-facts",
+  "right": "a-template",
+  "pick": "same",
+  "preferred": "no difference"
+ },
+ {
+  "registrationNumber": "SYN-000476",
+  "left": "c-facts",
+  "right": "a-template",
+  "pick": "right",
+  "preferred": "a-template"
+ },
+ {
+  "registrationNumber": "SYN-000510",
+  "left": "a-template",
+  "right": "c-facts",
+  "pick": "same",
+  "preferred": "no difference"
+ },
+ {
+  "registrationNumber": "SYN-001455",
+  "left": "a-template",
+  "right": "c-facts",
+  "pick": "left",
+  "preferred": "a-template"
+ },
+ {
+  "registrationNumber": "SYN-000923",
+  "left": "c-facts",
+  "right": "a-template",
+  "pick": "right",
+  "preferred": "a-template"
+ },
+ {
+  "registrationNumber": "SYN-000267",
+  "left": "a-template",
+  "right": "c-facts",
+  "pick": "left",
+  "preferred": "a-template"
+ },
+ {
+  "registrationNumber": "SYN-001970",
+  "left": "c-facts",
+  "right": "a-template",
+  "pick": "same",
+  "preferred": "no difference"
+ }
+]

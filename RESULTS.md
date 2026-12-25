@@ -30,8 +30,15 @@ Round 2 used clearer instructions for both B and C.
 - **The checker is not perfect.** It missed two of B's mistakes on the held-back companies: both give the filing date of a case against SYN-000397 as the date of the judgment. It was frozen by then, so the table shows its original count and the count by eye.
 - **24 companies is a small sample,** and it has more troubled companies than the full 50.
 - **One run per version.** Another run could differ.
-- **Version C on all 50 companies:** the checker found nothing wrong, and no amount from the facts was dropped. Reading for made-up reasons turned up two small ones the checker can't see: C says SYN-001298 and SYN-001560 have one year of accounts *because* they are new. That is likely, but the record doesn't say it.
+- **Version C on all 50 companies:** the checker found nothing wrong, and no warning or smaller point lost its amount. But C left out the yearly change in sales for 40 of 42 companies, although it was given it. The checker didn't look for that. Reading for made-up reasons turned up two small ones the checker can't see: C says SYN-001298 and SYN-001560 have one year of accounts *because* they are new. That is likely, but the record doesn't say it.
 
-## Still to do
+## Blind read, A against C
 
-- A blind read of A against C by a person. The automatic scores can't separate them.
+One reader (me), 8 companies outside the labelled set, sides shuffled, versions hidden.
+
+| Preferred A (no AI) | Preferred C (AI) | No real difference |
+|---|---|---|
+| 5 | 0 | 3 |
+
+- In all 5 pairs where A won, C had left out the change in sales. In the one pair where C kept it, the result was "no real difference". No reasons were written down, so this may not be why. The other visible difference is that A has headings.
+- 8 pairs and one reader show a preference, not proof.
