@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"One or two points to note\",\n \"company\": \"Maju Murni Consulting Sdn. Bhd.\",\n \"business\": \"Accounting, tax and company secretarial services\",\n \"industry\": \"Professional Services\",\n \"state\": \"Labuan\",\n \"main warnings\": [],\n \"smaller points\": [\n  \"It made a profit of RM2.22 million in FY2024 after losses in FY2022 and FY2023.\"\n ],\n \"latest figures\": [\n  \"Sales were RM25.65 million in FY2024, up 16% from FY2023.\",\n  \"Profit after tax was RM2.22 million.\",\n  \"Cash was RM2.97 million.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**One or two points to note.** Maju Murni Consulting Sdn. Bhd. provides accounting, tax, and company secretarial services, and is registered in Labuan.\n- It made a profit of RM2.22 million in FY2024 after losses in FY2022 and FY2023.\nSales were RM25.65 million in FY2024, profit after tax was RM2.22 million, and cash was RM2.97 million.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3ufYcfEfl5sBqmTqeN6Kll64ZWaN+dy1X1+mHyKi0gCrXd7OpcGRC/LyCQNE1NRli7hVnUDbTgi0swoyo3XIM6sCIaKH599T8EkiDX1Tn5C07GlYJqFfavD2vVaSEsdpQ39VqKzy9jYyY0tu3lTI9OiSc9NGdl/ss+hrxhZDoPpJiu85Pm5MVBt/4zjkSmMPNF84phpwKmfxVL/JKQ="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798196928,
+  "id": "v04ua9-DJ6eM_PUP5LbDyQQ",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 107,
+   "prompt_tokens": 558,
+   "total_tokens": 665
+  }
+ },
+ "summary": "**One or two points to note.** Maju Murni Consulting Sdn. Bhd. provides accounting, tax, and company secretarial services, and is registered in Labuan.\n- It made a profit of RM2.22 million in FY2024 after losses in FY2022 and FY2023.\nSales were RM25.65 million in FY2024, profit after tax was RM2.22 million, and cash was RM2.97 million."
+}

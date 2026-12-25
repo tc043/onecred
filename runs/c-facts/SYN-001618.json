@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"Worth a closer look\",\n \"company\": \"Sejahtera Kirana Resort Sdn. Bhd.\",\n \"business\": \"Travel agency for umrah and inbound tourism\",\n \"industry\": \"Hospitality\",\n \"state\": \"Perlis\",\n \"main warnings\": [\n  \"It lost RM1.26 million in FY2024, its third loss in a row, and its day-to-day business used up RM1.05 million of cash. It had RM1.32 million of cash left.\"\n ],\n \"smaller points\": [\n  \"It has RM0.96 of short-term assets for every RM1 due within a year, down from RM0.98 in FY2022.\"\n ],\n \"latest figures\": [\n  \"Sales were RM8.19 million in FY2024, down 9% from FY2023.\",\n  \"Loss after tax was RM1.26 million.\",\n  \"Cash was RM1.32 million.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**Worth a closer look.** Sejahtera Kirana Resort Sdn. Bhd. operates as a travel agency for umrah and inbound tourism, registered in Perlis.\n\n* It lost RM1.26 million in FY2024, its third loss in a row, and its day-to-day business used up RM1.05 million of cash. It had RM1.32 million of cash left.\n\nIt has RM0.96 of short-term assets for every RM1 due within a year, down from RM0.98 in FY2022.\n\nIn FY2024, sales were RM8.19 million, the loss after tax was RM1.26 million, and cash was RM1.32 million.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3syy4jIK0L/4DlWHBBnupL/XcXnK/WGK6XVOjVzHItd8fPuIryQ5m9viOqFC/vm8Gqz3Adiau28aqk3wEvlNXIqcZ+/as5+AHFMu8LSVhi0yN+4kfB+UYj35LmKwpIPEnV1DMemITOFGuZbwZimNT9V+JGR3cwkWlSCJx68sy6YpH5d7vcQgWwnLQEg8m+nrWJkLzKpjmM9lQosx0I="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798196931,
+  "id": "wk4ua8mfIIzw-8YPnqfW2AM",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 162,
+   "prompt_tokens": 615,
+   "total_tokens": 777
+  }
+ },
+ "summary": "**Worth a closer look.** Sejahtera Kirana Resort Sdn. Bhd. operates as a travel agency for umrah and inbound tourism, registered in Perlis.\n\n* It lost RM1.26 million in FY2024, its third loss in a row, and its day-to-day business used up RM1.05 million of cash. It had RM1.32 million of cash left.\n\nIt has RM0.96 of short-term assets for every RM1 due within a year, down from RM0.98 in FY2022.\n\nIn FY2024, sales were RM8.19 million, the loss after tax was RM1.26 million, and cash was RM1.32 million."
+}

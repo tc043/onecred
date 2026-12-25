@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"Nothing stands out\",\n \"company\": \"Cahaya Harmoni Hotel Sdn. Bhd.\",\n \"business\": \"Boutique hotel in Kota Kinabalu\",\n \"industry\": \"Hospitality\",\n \"state\": \"Kedah\",\n \"main warnings\": [],\n \"smaller points\": [],\n \"latest figures\": [\n  \"Sales were RM16.44 million in FY2024, up 37% from FY2023.\",\n  \"Profit after tax was RM975,406.\",\n  \"Cash was RM1.91 million.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**Nothing stands out.** Cahaya Harmoni Sdn. Bhd. runs a boutique hotel in Kota Kinabalu and is registered in Kedah. \n\nSales were RM16.44 million in FY2024, with a profit after tax of RM975,406 and cash of RM1.91 million.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3vc82HrNumkIpOmXluBy9A1j9yBcjnSwFmKsTFTMgjgD+9TFBeaOt6rYjYHvRSpFhId7I4mmSprSZvNj08RxjFLIjqWEPRC0+i8qT8XNncSxAhzn2bNupc1PpXgEfLkow/aObi5Kb/XTMyNsxPeUxX8MgsCOW1Su9mCbLoBIjgpx/C7o7ltHUkH8DGaBpk8hWoeJu//c3+h94l7EzM="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798196895,
+  "id": "nk4ua_iZNorRjrEPmsr_yA0",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 71,
+   "prompt_tokens": 522,
+   "total_tokens": 593
+  }
+ },
+ "summary": "**Nothing stands out.** Cahaya Harmoni Sdn. Bhd. runs a boutique hotel in Kota Kinabalu and is registered in Kedah. \n\nSales were RM16.44 million in FY2024, with a profit after tax of RM975,406 and cash of RM1.91 million."
+}

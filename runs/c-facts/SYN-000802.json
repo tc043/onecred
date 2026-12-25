@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"Worth a closer look\",\n \"company\": \"Sinar Gemilang Associates Sdn. Bhd.\",\n \"business\": \"Perunding pengurusan untuk PKS\",\n \"industry\": \"Professional Services\",\n \"state\": \"Kuala Lumpur\",\n \"main warnings\": [\n  \"It lost RM2.58 million in FY2024, and its day-to-day business used up RM1.73 million of cash. It had RM4.91 million of cash left.\"\n ],\n \"smaller points\": [\n  \"There is only one year of accounts (FY2024). It was incorporated in December 2023.\"\n ],\n \"latest figures\": [\n  \"Sales were RM27.80 million in FY2024.\",\n  \"Loss after tax was RM2.58 million.\",\n  \"Cash was RM4.91 million.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**Worth a closer look.** Sinar Gemilang Associates Sdn. Bhd. is a management consultant for SMEs registered in Kuala Lumpur.\n\n* It lost RM2.58 million in FY2024, and its day-to-day business used up RM1.73 million of cash. It had RM4.91 million of cash left.\n\nThere is only one year of accounts (FY2024). It was incorporated in December 2023.\n\nSales were RM27.80 million, loss was RM2.58 million, and cash was RM4.91 million in FY2024.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3sBVvfwklrr0kwgYw+HOQGPtd4sl2EH58oY+qBOzDSBCmN2A8O6YbhwfihVyWXwxoWQsLXfJUx5Hny3euO/Zi9MLaZP6afbGk2+45hAtksv8Pt5DpFGxKf25EAa+0ZFNJk1WZ4gC4zxHUTCkX89FzNSesaxg769p7LOga5f4HmRX3Kdt4oz4hWWq3HfJ4HMNZ+i2u3+sTcc2wqeU6M="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798196916,
+  "id": "s04ua5-3K-2w_PUP0qmRiA0",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 136,
+   "prompt_tokens": 588,
+   "total_tokens": 724
+  }
+ },
+ "summary": "**Worth a closer look.** Sinar Gemilang Associates Sdn. Bhd. is a management consultant for SMEs registered in Kuala Lumpur.\n\n* It lost RM2.58 million in FY2024, and its day-to-day business used up RM1.73 million of cash. It had RM4.91 million of cash left.\n\nThere is only one year of accounts (FY2024). It was incorporated in December 2023.\n\nSales were RM27.80 million, loss was RM2.58 million, and cash was RM4.91 million in FY2024."
+}
