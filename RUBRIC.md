@@ -13,6 +13,7 @@
 5. It owes more than it owns (negative equity). `[proposed]`
 6. The latest audit was not clean. `[proposed]`
 7. There are no financials, so its financial health can't be judged. `[proposed]`
+8. A recent court claim bigger than the company's equity, even if it was settled. `[proposed: both AIs flagged SYN-000397]`
 
 ## Brief mention: one short line
 
@@ -20,15 +21,17 @@
 2. Short-term debts now exceed short-term assets, but the company is profitable. Give the trend. `[mine: SYN-000165]`
 3. Any other pending case or judgment against it. `[proposed]`
 4. A missing financial year. Never call a two-year change "year on year". `[proposed]`
+5. Directors who own most of the company were appointed in the past year. `[proposed: raised by Gemini]`
 
 ## Leave out
 
-- Settled, withdrawn and dismissed cases. `[proposed]`
+- Settled, withdrawn and dismissed cases, except under main warning 8. `[proposed]`
 - Cases the company brought against others. `[proposed]`
 - Ratios with no plain-English meaning attached. `[proposed]`
 
 ## Always
 
 - Every claim matches the record. `[proposed]`
+- Court dates are filing dates. Never say when a case was settled or decided. `[proposed]`
 - If nothing stands out, say so. Don't invent concerns. `[proposed]`
 - Say what to check, not "approve" or "reject". `[proposed]`

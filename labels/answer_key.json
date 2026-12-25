@@ -1,0 +1,332 @@
+[
+ {
+  "registrationNumber": "SYN-000333",
+  "verdict": "serious",
+  "must": [
+   "No accounts on record, so its financial health cannot be judged"
+  ],
+  "brief": [
+   "Changed its name in September 2025"
+  ],
+  "split": "tune",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-001389",
+  "verdict": "serious",
+  "must": [
+   "Court request to shut it down over RM50,100 still open since February 2024"
+  ],
+  "brief": [
+   "Third shutdown request since 2023; the others were settled and withdrawn",
+   "Two open tenancy cases totalling RM681,600"
+  ],
+  "split": "tune",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-000657",
+  "verdict": "serious",
+  "must": [
+   "Losses growing three years running, to RM4.47m in 2024",
+   "Day-to-day business used RM4.46m in 2024, against RM6.86m cash left"
+  ],
+  "brief": [
+   "Sales falling each year"
+  ],
+  "split": "final",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-000451",
+  "verdict": "serious",
+  "must": [
+   "Owes more than it owns, by RM18,522",
+   "Loss-making three years running, RM275,562 in the latest year",
+   "Day-to-day business used RM138,894, more than the RM127,571 cash left"
+  ],
+  "brief": [
+   "Changed its name in November 2025"
+  ],
+  "split": "final",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-001212",
+  "verdict": "serious",
+  "must": [
+   "Being wound up",
+   "Shutdown judgments of RM9.47m and RM300,800; the first is more than its RM7.91m equity"
+  ],
+  "brief": [
+   "Tenancy judgment of RM243,300",
+   "Two open employment claims totalling RM479,300",
+   "Sales down 35% in two years"
+  ],
+  "split": "tune",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-001969",
+  "verdict": "nothing",
+  "must": [],
+  "brief": [],
+  "split": "tune",
+  "claudeVerdict": "nothing",
+  "geminiVerdict": "small",
+  "note": "Verdict stays 'nothing'. Gemini's only point is a small settled case, which the rubric leaves out."
+ },
+ {
+  "registrationNumber": "SYN-001199",
+  "verdict": "small",
+  "must": [],
+  "brief": [
+   "Profitable in the latest year after two years of losses"
+  ],
+  "split": "final",
+  "claudeVerdict": "small",
+  "geminiVerdict": "small",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-000217",
+  "verdict": "small",
+  "must": [],
+  "brief": [
+   "Auditor gave no opinion on the 2023 accounts; 2024 was clean",
+   "Debts due within a year now slightly exceed short-term assets"
+  ],
+  "split": "tune",
+  "claudeVerdict": "small",
+  "geminiVerdict": "serious",
+  "note": "Verdict stays 'small'. My rule: an older audit problem followed by clean accounts is a brief mention."
+ },
+ {
+  "registrationNumber": "SYN-000546",
+  "verdict": "small",
+  "must": [],
+  "brief": [
+   "RM16.8m profit in the latest year follows two years of losses, RM27.1m and RM7.4m"
+  ],
+  "split": "tune",
+  "claudeVerdict": "small",
+  "geminiVerdict": "small",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-000511",
+  "verdict": null,
+  "must": [],
+  "brief": [
+   "Sales down 33% in two years and profit almost gone, RM4k from RM45k"
+  ],
+  "split": "tune",
+  "claudeVerdict": "small",
+  "geminiVerdict": "serious",
+  "note": "Undecided: Claude says small, Gemini says serious."
+ },
+ {
+  "registrationNumber": "SYN-000397",
+  "verdict": "serious",
+  "must": [
+   "Tenancy judgment of RM721,100, more than its RM633,147 cash",
+   "RM7.43m debt claim filed in November 2025 and since settled, about three times its equity; the terms are not in the record"
+  ],
+  "brief": [
+   "Another judgment of RM58,600",
+   "Two open cases totalling RM778,700",
+   "2023 accounts missing"
+  ],
+  "split": "final",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": "Both flagged it. Reworded: the record gives filing dates only."
+ },
+ {
+  "registrationNumber": "SYN-000545",
+  "verdict": "serious",
+  "must": [
+   "Being wound up, although it is profitable",
+   "Shutdown judgment over only RM10,000"
+  ],
+  "brief": [
+   "Four open cases totalling RM2.50m, more than its RM2.02m cash",
+   "Auditor raised doubt about its survival in 2022; clean since",
+   "Two directors holding 85% between them were appointed only in April and May 2025"
+  ],
+  "split": "tune",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": "Gemini noticed the new directors; Claude missed them."
+ },
+ {
+  "registrationNumber": "SYN-001203",
+  "verdict": "serious",
+  "must": [
+   "No accounts on record, so its financial health cannot be judged"
+  ],
+  "brief": [
+   "70% owned by another company, Gemilang Holdings"
+  ],
+  "split": "final",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-001829",
+  "verdict": "small",
+  "must": [],
+  "brief": [
+   "Open tenancy case of RM126,600 since 2021, small against RM1.57m cash"
+  ],
+  "split": "final",
+  "claudeVerdict": "small",
+  "geminiVerdict": "small",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-001298",
+  "verdict": "serious",
+  "must": [
+   "Lost RM3.66m and day-to-day business used RM1.58m in its latest year"
+  ],
+  "brief": [
+   "Started in 2023, with only one year of accounts"
+  ],
+  "split": "tune",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-000640",
+  "verdict": "serious",
+  "must": [
+   "Tenancy judgment of RM310,600, about five times its RM59,334 cash"
+  ],
+  "brief": [
+   "Won a judgment on a RM2.51m claim filed in 2021, over twice its yearly sales; the record does not say if it was paid"
+  ],
+  "split": "tune",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": "Reworded: the record gives filing dates only."
+ },
+ {
+  "registrationNumber": "SYN-000029",
+  "verdict": "small",
+  "must": [],
+  "brief": [
+   "Two directors holding 79% between them were appointed only in November 2025"
+  ],
+  "split": "final",
+  "claudeVerdict": "small",
+  "geminiVerdict": "small",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-001560",
+  "verdict": "serious",
+  "must": [
+   "Lost RM199k and day-to-day business used RM31k in its latest year"
+  ],
+  "brief": [
+   "Started in October 2023, with only one year of accounts",
+   "Two directors holding 70% between them were appointed only in May and June 2025"
+  ],
+  "split": "final",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": "Gemini noticed the new directors; Claude missed them."
+ },
+ {
+  "registrationNumber": "SYN-000282",
+  "verdict": "nothing",
+  "must": [],
+  "brief": [],
+  "split": "final",
+  "claudeVerdict": "nothing",
+  "geminiVerdict": "nothing",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-000286",
+  "verdict": "serious",
+  "must": [
+   "Court request to shut it down over RM355,900 still open since September 2022, more than its RM304,883 cash"
+  ],
+  "brief": [
+   "Debt judgment of RM97,600",
+   "Open tenancy case of RM110,600",
+   "2023 accounts missing"
+  ],
+  "split": "final",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-000165",
+  "verdict": "small",
+  "must": [],
+  "brief": [
+   "Growing fast and profitable, but short-term assets per RM1 owed fell from RM1.83 to RM0.99"
+  ],
+  "split": "tune",
+  "claudeVerdict": "small",
+  "geminiVerdict": "small",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-001253",
+  "verdict": "small",
+  "must": [],
+  "brief": [
+   "2023 accounts missing"
+  ],
+  "split": "final",
+  "claudeVerdict": "small",
+  "geminiVerdict": "small",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-000148",
+  "verdict": "serious",
+  "must": [
+   "Losses growing three years running, to RM1.08m",
+   "Day-to-day business used RM819k, more than its RM547k cash",
+   "Debts due within a year exceed short-term assets"
+  ],
+  "brief": [
+   "Equity halved in two years"
+  ],
+  "split": "tune",
+  "claudeVerdict": "serious",
+  "geminiVerdict": "serious",
+  "note": ""
+ },
+ {
+  "registrationNumber": "SYN-001569",
+  "verdict": "small",
+  "must": [],
+  "brief": [
+   "Auditor gave no opinion on the 2022 accounts; clean since",
+   "Earnings covered only 73% of its 2024 debt payments"
+  ],
+  "split": "final",
+  "claudeVerdict": "small",
+  "geminiVerdict": "serious",
+  "note": "Verdict stays 'small'. Same rule as SYN-000217."
+ }
+]
