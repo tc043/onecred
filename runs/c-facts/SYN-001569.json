@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"One or two points to note\",\n \"company\": \"Unity Maju Makanan Sdn. Bhd.\",\n \"business\": \"Halal catering for corporate events and weddings\",\n \"industry\": \"Food & Beverage\",\n \"state\": \"Kelantan\",\n \"main warnings\": [],\n \"smaller points\": [\n  \"The auditor gave no opinion on the FY2022 accounts. The latest audit was clean.\"\n ],\n \"latest figures\": [\n  \"Sales were RM6.26 million in FY2024, up 3% from FY2023.\",\n  \"Profit after tax was RM195,075.\",\n  \"Cash was RM550,218.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**One or two points to note.** Unity Maju Makanan Sdn. Bhd. provides halal catering for corporate events and weddings, registered in Kelantan.\n- The auditor gave no opinion on the FY2022 accounts, though the latest audit was clean.\nSales were RM6.26 million in FY2024, with a profit after tax of RM195,075 and cash of RM550,218.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqMBCqABAVjVB3tLEN4LEsbPKv3TqBqPL3Lka2sMf3GivohAM7+aE7fioM9xGVtcF/j982R2RV8xfjWXZL7TMUFqHnrZyyCp8LHhh20PiXJg2suSHDm2uShmDKZjTH99PqjgjWNvmnJm2r6eQHafstT5ThtDr01cGdUEa9YNt/cjOsFaBltDjeO8CrcWgWB49+k15Z8z24pbFc1sQz3HC6K7PfueCA=="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798196864,
+  "id": "f04ua66RCqeM_PUP5LbDyQQ",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 96,
+   "prompt_tokens": 549,
+   "total_tokens": 645
+  }
+ },
+ "summary": "**One or two points to note.** Unity Maju Makanan Sdn. Bhd. provides halal catering for corporate events and weddings, registered in Kelantan.\n- The auditor gave no opinion on the FY2022 accounts, though the latest audit was clean.\nSales were RM6.26 million in FY2024, with a profit after tax of RM195,075 and cash of RM550,218."
+}
