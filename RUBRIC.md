@@ -9,7 +9,7 @@
 1. An open or successful court request to shut the company down, whatever the amount. `[mine: open requests, SYN-001389]` `[proposed: successful ones]`
 2. The company is being wound up. `[proposed]`
 3. A court judgment against it for more than the cash it holds. `[proposed]`
-4. It made a loss and its day-to-day business used up cash in the latest year. `[proposed]`
+4. It made a loss and its day-to-day business used up cash in the latest year. `[mine]`
 5. It owes more than it owns (negative equity). `[proposed]`
 6. The latest audit was not clean. `[proposed]`
 7. There are no financials, so its financial health can't be judged. `[proposed]`
