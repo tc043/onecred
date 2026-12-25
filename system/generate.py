@@ -13,12 +13,16 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 
 from system.facts import ROOT, find_facts, key_figures, load_companies, verdict
 
-URL = os.environ.get("GEMINI_URL", "https://generativelanguage.googleapis.com/v1beta")
+URL = os.environ.get("GEMINI_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
 KEY = os.environ.get("GEMINI_API_KEY", "added-by-the-proxy")
-PAUSE = float(os.environ.get("PAUSE", "7"))  # seconds between calls, to stay inside a free tier
+WORKERS = int(os.environ.get("WORKERS", "1"))  # requests at a time; lower it if a free tier complains
+
+DAILY_LIMIT = Event()
 
 STYLE = """You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.
 
@@ -63,26 +67,28 @@ PROMPTS = {"b-raw": prompt_b, "c-facts": prompt_c}
 
 def call(path: str, body: dict | None = None) -> dict:
     data = json.dumps(body).encode() if body else None
-    headers = {"Content-Type": "application/json", "x-goog-api-key": KEY}
-    for attempt in range(6):
+    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {KEY}"}
+    for attempt in range(7):
         try:
             with urllib.request.urlopen(urllib.request.Request(f"{URL}/{path}", data, headers), timeout=180) as reply:
                 return json.load(reply)
         except urllib.error.HTTPError as e:
-            text = e.read().decode(errors="replace")[:500]
-            if e.code not in (429, 500, 503) or attempt == 5:
-                raise SystemExit(f"Gemini said {e.code}: {text}") from None
-            wait = 15 * 2**attempt
+            text = e.read().decode(errors="replace")
+            if e.code == 429 and "PerDay" in text:
+                DAILY_LIMIT.set()  # retrying would only waste requests
+                raise RuntimeError("the daily limit is used up") from None
+            if e.code not in (429, 500, 503) or attempt == 6:
+                raise RuntimeError(f"Gemini said {e.code}: {text[:500]}") from None
+            wait = 5 * 2**attempt
             print(f"  Gemini said {e.code}, waiting {wait}s")
             time.sleep(wait)
-    raise SystemExit("Gave up")
+    raise RuntimeError("Gave up")
 
 
 def main() -> None:
     if sys.argv[1] == "models":
-        for m in call("models?pageSize=200")["models"]:
-            if "generateContent" in m.get("supportedGenerationMethods", []):
-                print(m["name"].removeprefix("models/"))
+        for m in call("models")["data"]:
+            print(m["id"].removeprefix("models/"))
         return
     version, model, which = sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "tune"
     companies = load_companies()
@@ -90,21 +96,27 @@ def main() -> None:
     wanted = list(companies) if which == "all" else [s["registrationNumber"] for s in sample if s["split"] == which]
     folder = ROOT / "runs" / version
     folder.mkdir(parents=True, exist_ok=True)
-    for n in wanted:
+
+    def write_one(n: str) -> None:
+        if DAILY_LIMIT.is_set():
+            raise RuntimeError("not sent, the daily limit is used up")
         path = folder / f"{n}.json"
-        if path.exists():
-            continue
+        started = time.time()
         prompt = PROMPTS[version](companies[n])
-        reply = call(f"models/{model}:generateContent",
-                     {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0}})
-        parts = reply.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+        reply = call("chat/completions",
+                     {"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0})
+        text = (reply["choices"][0]["message"].get("content") or "").strip()
         if not text:
-            raise SystemExit(f"Empty reply for {n}: {json.dumps(reply)[:500]}")
+            raise RuntimeError(f"Empty reply for {n}: {json.dumps(reply)[:500]}")
         path.write_text(json.dumps({"model": model, "prompt": prompt, "reply": reply, "summary": text},
                                    ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"  {n} done")
-        time.sleep(PAUSE)
+        print(f"  {n} done in {time.time() - started:.0f}s")
+
+    todo = [n for n in wanted if not (folder / f"{n}.json").exists()]
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for n, job in [(n, pool.submit(write_one, n)) for n in todo]:
+            if job.exception():
+                print(f"  {n} FAILED: {job.exception()}")
     rows = [{"registrationNumber": p.stem, "summary": json.loads(p.read_text(encoding="utf-8"))["summary"]}
             for p in sorted(folder.glob("*.json"))]
     out = ROOT / "summaries" / f"{version}.jsonl"
