@@ -14,7 +14,7 @@
 6. The latest audit was not clean. `[proposed]`
 7. There are no financials, so its financial health can't be judged. `[proposed]`
 8. A recent court claim bigger than the company's equity, even if it was settled. `[proposed: both AIs flagged SYN-000397]`
-9. Sales have collapsed and profit is almost gone, even if it isn't losing money yet. `[mine: SYN-000511]` In code: sales down 30% or more across the accounts, and profit under 1% of sales. `[proposed cut-offs]`
+9. Sales and profit have both collapsed, even if it isn't losing money yet. `[mine: SYN-000511, SYN-000476, SYN-001355]` In code: across the accounts, sales down 30% or more and profit down 80% or more. The first cut-off, profit under 1% of sales, missed SYN-000476 and SYN-001355.
 
 ## Brief mention: one short line
 

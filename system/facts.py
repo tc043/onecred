@@ -75,9 +75,11 @@ def find_facts(company: dict) -> dict[str, list[str]]:
             streak = f", its {'second' if losses == 2 else 'third'} loss in a row" if losses == len(years) > 1 else ""
             main.append(f"It lost {money(last['profitAfterTax'])} in FY{fy}{streak}, and its day-to-day business used up "
                         f"{money(last['operatingCashFlow'])} of cash. It had {money(last['cash'])} of cash left.")
-        elif sales_change <= -0.30 and last["profitAfterTax"] < 0.01 * last["revenue"]:
-            main.append(f"Sales fell {-sales_change:.0%} between FY{years[0]['financialYear']} and FY{fy}, and profit is "
-                        f"almost gone: {money(last['profitAfterTax'])}, from {money(first['profitAfterTax'])}.")
+        elif sales_change <= -0.30 and first["profitAfterTax"] > 0 and last["profitAfterTax"] <= 0.20 * first["profitAfterTax"]:
+            profit = (f"a profit of {money(first['profitAfterTax'])} turned into a loss of {money(last['profitAfterTax'])}" if losing
+                      else f"profit fell {1 - last['profitAfterTax'] / first['profitAfterTax']:.0%}, from "
+                           f"{money(first['profitAfterTax'])} to {money(last['profitAfterTax'])}")
+            main.append(f"Sales fell {-sales_change:.0%} between FY{years[0]['financialYear']} and FY{fy}, and {profit}.")
         if last["totalEquity"] < 0:
             main.append(f"It owes {money(last['totalEquity'])} more than it owns.")
         if years[-1]["audit"]["opinion"] != "Unqualified":

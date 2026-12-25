@@ -54,3 +54,10 @@ Version A's code, plus English translations of the 11 different Malay business d
 | Wrong seriousness | 0 | 0 |
 
 The checker found nothing wrong in all 50. These scores carry the same warning as version A's: the code and the answer key share the same thinking. D itself was not in the blind read; A was.
+
+### A rule fixed after the blind read
+
+SYN-000476 and SYN-001355 said "Nothing stands out", although sales had fallen 36% and 35% in two years and profit 88% and 86%. The rule needed profit under 1% of sales, and they were at 1.1% and 2.0%. It now needs profit to be down 80% or more, so both get a main warning.
+
+- The scores could not show this: neither company is in the 24 labelled ones. It came up because the reader noticed the sales change in SYN-000476.
+- Only version D has the new rule. A, B and C are kept as they were when they were compared. The rule was changed after the held-back companies were scored, so D's scores on them are a check that nothing broke, not a fresh test.
