@@ -61,3 +61,16 @@ SYN-000476 and SYN-001355 said "Nothing stands out", although sales had fallen 3
 
 - The scores could not show this: neither company is in the 24 labelled ones. It came up because the reader noticed the sales change in SYN-000476.
 - Only version D has the new rule. A, B and C are kept as they were when they were compared. The rule was changed after the held-back companies were scored, so D's scores on them are a check that nothing broke, not a fresh test.
+
+## Second blind read, D against C2
+
+C2 is version C again, this time asked for the change in sales and given the same headings as D. It passed every check on all 50 companies. Ten new pairs, mostly summaries with something in them, sides shuffled.
+
+| Preferred D (code) | Preferred C2 (AI) | No real difference |
+|---|---|---|
+| 2 | 2 | 6 |
+
+- Reasons for choosing C2: "bullet points, easier to read" and "bullet points are nice". Reasons for choosing D: C2's last line was "kinda weird" and "just better".
+- C2's layout for the figures varied from one company to the next. D's is always the same.
+- All four preferences went to the summary on the right (two for each version), so where a summary sits on the page may matter.
+- D's figures became bullet points after this, so the current D was not itself in a blind read. All checks were run again and passed.

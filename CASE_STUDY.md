@@ -1,6 +1,6 @@
 # Case study: company summaries
 
-**In short:** I compared code with AI for writing these summaries. An AI reading the raw record made factual mistakes. Giving it facts already checked by code fixed that, but in a blind read I still preferred the version written by code alone. So the final system uses code to find and write the facts, and AI only to translate Malay business descriptions. The summaries are in [`summaries/d-final.jsonl`](summaries/d-final.jsonl).
+**In short:** I compared code with AI for writing these summaries. An AI reading the raw record made factual mistakes. Giving it facts already checked by code fixed that. Then, in blind reads, its best version was no better than one written by code alone. So the final system uses code to find and write the facts, and AI only to translate Malay business descriptions. The summaries are in [`summaries/d-final.jsonl`](summaries/d-final.jsonl).
 
 ## 1. What a good summary is for this team, and why
 
@@ -26,20 +26,21 @@ I also made it a main warning when a company makes a loss while its day-to-day b
 
 ## 2. What you built
 
-I built four versions, so I could see which part of the system was helping:
+I built these versions, so I could see which part of the system was helping:
 
 | Version | Who finds the facts | Who writes the summary |
 |---|---|---|
 | A | Code | Code, in a fixed layout |
 | B | AI, from the raw record | AI |
 | C | Code | AI |
+| C2 | Code | AI, with better instructions after the first blind read |
 | **D (final)** | **Code** | **Code, with AI translating the Malay** |
 
 - [`system/facts.py`](system/facts.py) turns a record into short facts using the rules.
 - [`system/check.py`](system/check.py) compares each summary with the record and the answer key.
 - D uses AI for one request: 11 Malay descriptions, saved in [`system/translations.json`](system/translations.json), which is short enough for a person to check.
 
-**Model:** B, C and the translations use `gemini-3.5-flash-lite` on Google's free tier. I started with `gemini-4-helium`, but its limit was 20 requests a day. Every reply is saved in `runs/`.
+**Model:** B, C, C2 and the translations use `gemini-3.5-flash-lite` on Google's free tier. I started with `gemini-4-helium`, but its limit was 20 requests a day. Every reply is saved in `runs/`.
 
 To rebuild and score the final version:
 
@@ -64,30 +65,38 @@ B's mistakes sounded believable. It said a director "owns most of the company" w
 
 **Testing the checker.** We planted errors in good summaries. The first checker missed 27 of 43 wrong percentages and every case where profit and cash were swapped. The improved one catches 292 of 293 planted errors. It still missed 2 of B's 4 real mistakes above, which were found by reading.
 
-**The blind read.** The scores couldn't separate A from C, so I read 8 pairs without knowing which was which. I preferred A in 5, C in none, and saw no difference in 3. What I noticed was that C left out how much sales had changed. It did that for 40 of 42 companies, and the checker hadn't looked for it.
+**Blind reads.** The scores couldn't separate the code version from the AI version, so I read pairs of summaries without knowing which was which.
 
-**The blind read also exposed a gap in the rules.** SYN-000476 said "Nothing stands out", although sales were down 36% and profit 88% in two years. A cut-off had been set too tightly, and SYN-001355 had the same problem. Both now get a main warning.
+| Round | Preferred code | Preferred AI | No real difference |
+|---|---|---|---|
+| 1: A against C, 8 pairs | 5 | 0 | 3 |
+| 2: D against C2, 10 pairs | 2 | 2 | 6 |
+
+In round 1, I noticed that C left out how much sales had changed. It did that for 40 of 42 companies, and the checker hadn't looked for it. That wasn't all the AI's fault, because its instructions never asked for the change. So I ran a fairer second round: C2 was asked for the sales change and used the same headings as D.
+
+Round 2 was a tie. Both times I preferred the AI, I liked its bullet points for the figures, so I added those to D. With no real difference left, I kept the code version. It is simpler, it uses the same layout every time (the AI's layout varied from one company to the next), and its figures never pass through an AI.
+
+**The first blind read also exposed a gap in the rules.** SYN-000476 said "Nothing stands out", although sales were down 36% and profit 88% in two years. A cut-off had been set too tightly, and SYN-001355 had the same problem. Both now get a main warning.
 
 **What these results don't prove**
 
 - **The perfect scores are partly circular.** Claude helped write both the rules and the answer key, and one rule came from a held-back company. The scores show that the code follows the rubric, not that the rubric is complete. SYN-000476 proves it wasn't.
-- **Both labellers were AI,** so they could share a blind spot. I only settled the disagreement that was left.
-- **C could have done better.** Its instructions asked for sales, profit and cash, but didn't ask for the change in sales.
-- **The numbers are small:** 24 companies, 8 blind pairs, one reader and one run of each version.
-- **D has no fresh test.** Its sales rule was changed after the held-back companies had been scored.
+- **Both labellers were AI, and I'm not a finance expert.** The two AIs could share a blind spot, and I only settled the disagreement that was left. Someone who vets companies might disagree with all of us.
+- **The numbers are small:** 24 companies, 18 blind pairs, one reader and one run of each prompt.
+- **D has no fresh test.** Its sales rule changed after the held-back companies had been scored, and its bullet points were added after round 2.
 
 ## 4. What you'd do next, and how you'd keep improving it
 
-1. **Ask the team.** Have two or three people who vet companies label 20 new ones without AI. That is the biggest gap in this work.
+1. **Ask the team.** Have two or three people who vet companies label the 26 companies I didn't, without AI. That is the biggest gap in this work.
 2. **Rank the warnings.** 25 of the 50 companies now say "Worth a closer look". The team needs to know which to open first.
-3. **Give C another chance.** Ask for the sales change, let the checker send bad summaries back, and run the blind read again with more readers.
+3. **Test whether summaries help.** Time how long the team takes to decide with and without a summary, and see whether they reach the same decision.
 4. **Review the cut-offs,** such as "sales down 30% and profit down 80%", with the team.
 5. **Keep learning from use.** Record when someone opens a "Nothing stands out" company and finds a problem. Each one becomes a new labelled example, and every rule change is scored against all of them before it goes live.
 
 ## AI tools I used
 
 - **Claude Code** wrote the code and the first drafts of the rubric and this case study, labelled the 24 companies, and suggested much of the evaluation plan.
-- **Gemini** labelled the same 24 companies separately in the chat app, and wrote the summaries for B and C through the API.
-- **I** decided the borderline cases in section 1 and the last disagreement, did the blind read, and chose the final design.
+- **Gemini** labelled the same 24 companies separately in the chat app, and wrote the summaries for B, C and C2 through the API.
+- **I** decided the borderline cases in section 1 and the last disagreement, did both blind reads, and chose the final design.
 
 **Time spent:** [fill in your hours]

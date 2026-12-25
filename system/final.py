@@ -1,8 +1,9 @@
-"""Version D, the final one: version A's code, plus checked English translations of the Malay descriptions."""
+"""Version D, the final one: version A's code, plus checked English translations of the Malay descriptions,
+and the latest figures as bullets."""
 
 import json
 
-from system.facts import ROOT, load_companies
+from system.facts import ROOT, key_figures, load_companies
 from system.template import write
 
 
@@ -17,7 +18,11 @@ def main() -> None:
         summary = write(company)
         if before not in summary:
             raise SystemExit(f"{number}: the opening line has changed, so update final.py")
-        rows.append({"registrationNumber": number, "summary": summary.replace(before, after)})
+        summary = summary.replace(before, after)
+        # The second blind read: the figures are easier to read as bullets than as a line of text.
+        if figures := key_figures(company):
+            summary = summary.replace(" ".join(figures), "**Latest figures**\n\n" + "\n".join(f"- {f}" for f in figures))
+        rows.append({"registrationNumber": number, "summary": summary})
     path = ROOT / "summaries" / "d-final.jsonl"
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     print(f"Wrote {len(rows)} summaries to {path.relative_to(ROOT)}")

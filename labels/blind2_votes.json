@@ -1,0 +1,82 @@
+[
+ {
+  "registrationNumber": "SYN-000302",
+  "left": "c2-facts",
+  "right": "d-final",
+  "pick": "same",
+  "preferred": "no difference",
+  "why": "just wording difference"
+ },
+ {
+  "registrationNumber": "SYN-001199",
+  "left": "d-final",
+  "right": "c2-facts",
+  "pick": "right",
+  "preferred": "c2-facts",
+  "why": "bullet points, easier to read"
+ },
+ {
+  "registrationNumber": "SYN-000546",
+  "left": "c2-facts",
+  "right": "d-final",
+  "pick": "right",
+  "preferred": "d-final",
+  "why": "Summary 1 is kinda weird, why not just space different lines or bullet points for last part?"
+ },
+ {
+  "registrationNumber": "SYN-000657",
+  "left": "c2-facts",
+  "right": "d-final",
+  "pick": "same",
+  "preferred": "no difference",
+  "why": ""
+ },
+ {
+  "registrationNumber": "SYN-001203",
+  "left": "c2-facts",
+  "right": "d-final",
+  "pick": "same",
+  "preferred": "no difference",
+  "why": ""
+ },
+ {
+  "registrationNumber": "SYN-001569",
+  "left": "d-final",
+  "right": "c2-facts",
+  "pick": "same",
+  "preferred": "no difference",
+  "why": ""
+ },
+ {
+  "registrationNumber": "SYN-001969",
+  "left": "d-final",
+  "right": "c2-facts",
+  "pick": "right",
+  "preferred": "c2-facts",
+  "why": "bullet points are nice"
+ },
+ {
+  "registrationNumber": "SYN-001457",
+  "left": "d-final",
+  "right": "c2-facts",
+  "pick": "same",
+  "preferred": "no difference",
+  "why": ""
+ },
+ {
+  "registrationNumber": "SYN-001294",
+  "left": "d-final",
+  "right": "c2-facts",
+  "pick": "same",
+  "preferred": "no difference",
+  "why": ""
+ },
+ {
+  "registrationNumber": "SYN-001298",
+  "left": "c2-facts",
+  "right": "d-final",
+  "pick": "right",
+  "preferred": "d-final",
+  "why": "just better"
+ }
+]
