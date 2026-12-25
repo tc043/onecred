@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"Worth a closer look\",\n \"company\": \"Cahaya Golden Systems Sdn. Bhd.\",\n \"business\": \"Software development for small business accounting\",\n \"industry\": \"Technology\",\n \"state\": \"Selangor\",\n \"main warnings\": [\n  \"It is being wound up (closed down).\",\n  \"Judgment was entered on a winding-up petition over RM10,000, filed in October 2023.\"\n ],\n \"smaller points\": [\n  \"The FY2022 audit raised doubt about whether it could keep going. The latest audit was clean.\",\n  \"4 other court cases against it are still open, for RM2.50 million in total.\",\n  \"2 directors appointed in 2025 now own 85% of the company.\"\n ],\n \"latest figures\": [\n  \"Sales were RM13.01 million in FY2024, up 2% from FY2023.\",\n  \"Profit after tax was RM1.28 million.\",\n  \"Cash was RM2.02 million.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**Worth a closer look.** Cahaya Golden Systems Sdn. Bhd. develops software for small business accounting in Selangor.\n\n* It is being wound up (closed down).\n* Judgment was entered on a winding-up petition over RM10,000, filed in October 2023.\n\nThe FY2022 audit raised doubt about whether it could keep going, but the latest audit was clean. 4 other court cases against it are still open, for RM2.50 million in total. 2 directors appointed in 2025 now own 85% of the company.\n\nSales were RM13.01 million in FY2024, profit after tax was RM1.28 million, and cash was RM2.02 million.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqMBCqABAVjVB3ubVlXgAKFSS7HdI7suuJVXhofhmHMFYVG/cRq6wHvULqXGEpXJbJl6ze7JgJ2BZKbLchUhpLeFlkTj3nQoyBqW9CjgD1Y8gVLpUPeGEPiyU9iPkMzjG6JMznnX/LyE8BFG/0Mvbnem0PjYLcoTcx5dUJ0XMvwIMPm4cozHIeiGnPp0aCC13abG9x3yEbEfvcphosmBTnT4N6n1kw=="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798196598,
+  "id": "dU0ua8uyAZ7UjrEPio_u8Ac",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 166,
+   "prompt_tokens": 562,
+   "total_tokens": 728
+  }
+ },
+ "summary": "**Worth a closer look.** Cahaya Golden Systems Sdn. Bhd. develops software for small business accounting in Selangor.\n\n* It is being wound up (closed down).\n* Judgment was entered on a winding-up petition over RM10,000, filed in October 2023.\n\nThe FY2022 audit raised doubt about whether it could keep going, but the latest audit was clean. 4 other court cases against it are still open, for RM2.50 million in total. 2 directors appointed in 2025 now own 85% of the company.\n\nSales were RM13.01 million in FY2024, profit after tax was RM1.28 million, and cash was RM2.02 million."
+}

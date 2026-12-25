@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n\nHow to choose the opening phrase:\nMain warnings (use \"Worth a closer look\"): it is being wound up; a winding-up petition against it is pending or had judgment entered, whatever the amount; a judgment against it for more than its cash; a claim against it filed in 2025 for more than its equity that is pending or settled; a loss together with negative operating cash flow in the latest year; negative equity; the latest audit is not unqualified; there are no accounts; sales down 30% or more across the accounts with profit under 1% of sales.\nSmaller points (use \"One or two points to note\" if there are no main warnings): an older audit problem followed by a clean one; current assets below current liabilities; other pending cases or judgments against it; a missing year of accounts; only one year of accounts; a profit after earlier losses; directors appointed in 2025 who own most of the company; a name change in 2025.\nLeave out: other settled, withdrawn or dismissed cases, and cases the company brought against others.\n\nThe record, as of 31 December 2025, amounts in RM:\n{\"registrationNumber\": \"SYN-000333\", \"profile\": {\"companyName\": \"Gemilang Harmoni Enterprise Sdn. Bhd.\", \"status\": \"Active\", \"companyType\": \"Private limited company\", \"incorporationDate\": \"1997-10-21\", \"industry\": \"Retail\", \"state\": \"Sarawak\", \"natureOfBusiness\": \"Retail of textiles and baju kurung\", \"shareCapital\": 5000000, \"formerNames\": [{\"name\": \"Unity Industries Sdn. Bhd.\", \"changedOn\": \"2025-09-03\"}]}, \"relationships\": {\"directors\": [{\"name\": \"Director 1\", \"designation\": \"Managing Director\", \"appointedOn\": \"2014-04-06\"}, {\"name\": \"Director 2\", \"designation\": \"Director\", \"appointedOn\": \"2023-01-28\"}, {\"name\": \"Director 3\", \"designation\": \"Director\", \"appointedOn\": \"2010-08-09\"}], \"shareholders\": [{\"type\": \"individual\", \"name\": \"Director 1\", \"percentage\": 25.02}, {\"type\": \"individual\", \"name\": \"Director 2\", \"percentage\": 45.57}, {\"type\": \"individual\", \"name\": \"Director 3\", \"percentage\": 29.41}]}, \"financials\": {\"years\": []}, \"litigation\": {\"cases\": []}}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**One or two points to note.** Gemilang Harmoni Enterprise Sdn. Bhd. retails textiles and baju kurung in Sarawak.\n- The company changed its name in 2025.\n- There are no accounts.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3s8zeLFYLUfPXC9B9wSOXMGImb9rd+IPGqTLWMqShBcrkn3GKMcPoq/tP+ZPvePC9fYS2yMsD//N+TgySACmLlHdyy5JTxrSbl/k4pMP+SklS3tvPXAEcb6NdbnTQCvPqhJ4O/wTl4uP/G5ksDcnWr5et9/PQsJKug5BHLbuDus5A+7dQe7AsO9npdN3LZLg3GWlIwyOmKb80JQwiM="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798196585,
+  "id": "aE0ua6-0FIHS_uMPq4bvgAc",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 47,
+   "prompt_tokens": 866,
+   "total_tokens": 913
+  }
+ },
+ "summary": "**One or two points to note.** Gemilang Harmoni Enterprise Sdn. Bhd. retails textiles and baju kurung in Sarawak.\n- The company changed its name in 2025.\n- There are no accounts."
+}

@@ -50,6 +50,12 @@ LABELLED = [
 ]
 SUING = r"it (?:has |had )?(?:won|sued|brought|claimed|filed)|as (?:the )?plaintiff|(?:won|brought|filed) by (?:it|the company)"
 SUED = r"against (?:it|the company)|as (?:the )?defendant|it (?:was|is being) sued"
+MONEY = r"RM[\d.,]*\d(?: million)?"
+BIGGER = r"more than|exceed\w*|bigger than|greater than|larger than|higher than|above"
+SMALLER = r"smaller than|less than|lower than|below"
+PLACES = {"Johor Bahru": "Johor", "Penang": "Pulau Pinang", "Kuching": "Sarawak", "Kota Kinabalu": "Sabah",
+          "Kuantan": "Pahang", "Klang Valley": "Selangor"}
+STATES = ("Kuala Lumpur|Selangor|Pulau Pinang|Penang|Sarawak|Sabah|Labuan|Kelantan|Perak|Kedah|Pahang|Terengganu|Perlis|Johor")
 NEEDS_AMOUNT = {"shutdown request", "judgment", "big claim"}
 
 
@@ -108,7 +114,8 @@ def accuracy(summary: str, company: dict) -> list[str]:
     for value, slack in amounts(summary):
         if not any(abs(value - m) <= slack for m in money):
             problems.append(f"amount RM{value:,.0f} is not in the record")
-    for text in PERCENT.findall(summary):
+    problems += comparisons(summary, company)
+    for text in PERCENT.findall(re.sub(r"\d+% or more", "", summary)):  # "30% or more" is a threshold, not a figure
         slack = 0.5001 * 10 ** -(len(text.split(".")[1]) if "." in text else 0)
         if not any(abs(float(text) - p) <= slack for p in percents):
             problems.append(f"{text}% can't be worked out from the record")
@@ -137,7 +144,7 @@ def accuracy(summary: str, company: dict) -> list[str]:
                 if not any(abs(value - v) <= slack for v in real_values):
                     problems.append(f"{text} is not its {lines[0]}")
         for word, up in [(r"up|rose|grew|increased|growth", True), (r"down|fell|dropped|declined|shrank", False)]:
-            m = re.search(rf"\b(?:sales|revenue)\b(?:[^.;]|\.(?=\d))*?\b(?:{word})\b(?: by)? (\d+(?:\.\d+)?)%", s, re.I)
+            m = re.search(rf"\b(?:sales|revenue)\b(?:[^.;]|\.(?=\d))*?\b(?:{word})\b(?: by)? (\d+(?:\.\d+)?)%(?! or more)", s, re.I)
             if m:
                 rev = [y["statements"]["revenue"] for y in company["financials"]["years"]]
                 changes = [(b / a - 1) * 100 for a, b in combinations(rev, 2)]
@@ -146,16 +153,48 @@ def accuracy(summary: str, company: dict) -> list[str]:
     return problems
 
 
+def comparisons(summary: str, company: dict) -> list[str]:
+    """Claims that compare things, which can be false even when every number in them is right."""
+    years, problems = company["financials"]["years"], []
+    last = years[-1]["statements"] if years else {}
+    for s in sentences(summary):
+        for words, bigger in [(BIGGER, True), (SMALLER, False)]:
+            for left, right in re.findall(rf"({MONEY})(?:(?!RM).)*?\b(?:{words})\b((?:(?!RM).)*(?:{MONEY})?)", s, re.I):
+                a, other = amounts(left)[0][0], amounts(right)
+                line = "totalEquity" if "equity" in right.lower() else "cash" if "cash" in right.lower() else None
+                b = other[0][0] if other else last.get(line) if line else None
+                if b is not None and (a > b) != bigger:
+                    problems.append(f"says RM{a:,.0f} is {'more' if bigger else 'less'} than RM{b:,.0f}")
+        if years and re.search(r"latest (audit|accounts)", s, re.I) and re.search(r"disclaimer|no opinion|going concern", s, re.I):
+            if years[-1]["audit"]["opinion"] == "Unqualified" and not re.search(r"clean|unqualified", s, re.I):
+                problems.append("says the latest audit had a problem, but it was clean")
+        petitions = {c["status"] for c in company["litigation"]["cases"]
+                     if c["caseType"] == "Winding-up petition" and c["role"] == "defendant"}
+        if re.search(r"(pending|open|ongoing) winding.up petition|winding.up petition[^.;]*\b(is|remains) (still )?(pending|open)", s, re.I):
+            if "Pending" not in petitions:
+                problems.append("says a winding-up petition is open, but none is")
+        if re.search(r"directors?\b.*(owns?|holds?)\b.*(most|majority)", s, re.I):
+            shares = {h["name"]: h["percentage"] for h in company["relationships"]["shareholders"]}
+            new = sum(shares.get(d["name"], 0) for d in company["relationships"]["directors"] if d["appointedOn"] > "2024-12-31")
+            if "2025" in s and new <= 50:
+                problems.append(f"says new directors own most of it, but they own {new:.0f}%")
+        for place, state in PLACES.items():
+            for said in re.findall(rf"{place}(?:,| in) ({STATES})\b", s):
+                if said not in (state, place):
+                    problems.append(f"puts {place} in {said}")
+    return problems
+
+
 def topics(text: str) -> list[str]:
     return [t for t, words in TOPICS.items() if re.search(words, text, re.I)]
 
 
-def covered(item: str, summary: str) -> bool:
+def covered(item: str, summary: str, any_amount: bool = False) -> bool:
     """Is this answer-key item in the summary? Same topic, and for court cases one of the same amounts."""
     topic = topics(item)[0]
     if not re.search(TOPICS[topic], summary, re.I):
         return False
-    wanted = amounts(item)
+    wanted = [] if any_amount else amounts(item)
     if topic not in NEEDS_AMOUNT or not wanted:
         return True
     return any(abs(a - b) <= max(sa, sb) for a, sa in wanted[:1] for b, sb in amounts(summary))
@@ -169,7 +208,7 @@ def said_verdict(summary: str) -> str | None:
 def score(summaries: dict[str, str], split: str) -> dict:
     companies = load_companies()
     key = [k for k in json.loads((ROOT / "labels" / "answer_key.json").read_text(encoding="utf-8")) if k["split"] == split]
-    out = {"companies": 0, "wrong": [], "must": 0, "missed": [], "false_alarms": [], "too_mild": [], "words": 0}
+    out = {"companies": 0, "wrong": [], "must": 0, "missed": [], "no_amount": [], "false_alarms": [], "too_mild": [], "words": 0}
     for k in key:
         n = k["registrationNumber"]
         if n not in summaries:
@@ -179,7 +218,9 @@ def score(summaries: dict[str, str], split: str) -> dict:
         out["words"] += len(s.split())
         out["wrong"] += [f"{n}: {p}" for p in accuracy(s, companies[n])]
         out["must"] += len(k["must"])
-        out["missed"] += [f"{n}: {item}" for item in k["must"] if not covered(item, s)]
+        for item in k["must"]:
+            if not covered(item, s):
+                out["no_amount" if covered(item, s, any_amount=True) else "missed"].append(f"{n}: {item}")
         said = said_verdict(s)
         if said is None or RANK[said] > RANK[k["verdict"]]:
             out["false_alarms"].append(f"{n}: said {said}, key says {k['verdict']}")
@@ -198,9 +239,10 @@ def main() -> None:
     r = score(read(version), split)
     print(f"{version} on the {r['companies']} '{split}' companies, {r['words'] // max(1, r['companies'])} words on average")
     print(f"  Missed warnings: {len(r['missed'])} of {r['must']}")
+    print(f"  Mentioned, but without the key amount: {len(r['no_amount'])} of {r['must']}")
     for label, name in [("Things that don't fit the record", "wrong"), ("False alarms", "false_alarms"), ("Too mild", "too_mild")]:
         print(f"  {label}: {len(r[name])}")
-    for name in ("wrong", "missed", "false_alarms", "too_mild"):
+    for name in ("wrong", "missed", "no_amount", "false_alarms", "too_mild"):
         for line in r[name]:
             print(f"    [{name}] {line}")
 

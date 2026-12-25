@@ -20,6 +20,7 @@ from system.facts import ROOT, find_facts, key_figures, load_companies, verdict
 
 URL = os.environ.get("GEMINI_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
 KEY = os.environ.get("GEMINI_API_KEY", "added-by-the-proxy")
+TIMEOUT = float(os.environ.get("TIMEOUT", "30"))  # seconds before a stalled request is tried again
 WORKERS = int(os.environ.get("WORKERS", "1"))  # requests at a time; lower it if a free tier complains
 
 DAILY_LIMIT = Event()
@@ -39,6 +40,9 @@ Rules:
 - Plain English, no jargon or ratios without their meaning. At most 120 words.
 - Say what to check, never "approve", "reject", "safe" or "avoid".
 - If nothing stands out, say so. Do not invent concerns.
+- The state is where the company is registered. The business may run somewhere else, so write "registered in Selangor".
+- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.
+- Before you say one amount is more or less than another, check it.
 """
 
 RULES = """
@@ -70,8 +74,10 @@ def call(path: str, body: dict | None = None) -> dict:
     headers = {"Content-Type": "application/json", "Authorization": f"Bearer {KEY}"}
     for attempt in range(7):
         try:
-            with urllib.request.urlopen(urllib.request.Request(f"{URL}/{path}", data, headers), timeout=180) as reply:
+            with urllib.request.urlopen(urllib.request.Request(f"{URL}/{path}", data, headers), timeout=TIMEOUT) as reply:
                 return json.load(reply)
+        except TimeoutError:
+            print("  Gemini took too long, trying again")
         except urllib.error.HTTPError as e:
             text = e.read().decode(errors="replace")
             if e.code == 429 and "PerDay" in text:

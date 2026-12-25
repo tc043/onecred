@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"Worth a closer look\",\n \"company\": \"Gemilang Harmoni Enterprise Sdn. Bhd.\",\n \"business\": \"Retail of textiles and baju kurung\",\n \"industry\": \"Retail\",\n \"state\": \"Sarawak\",\n \"main warnings\": [\n  \"There are no accounts on record, so its financial health can't be judged.\"\n ],\n \"smaller points\": [\n  \"It changed its name from Unity Industries Sdn. Bhd. in September 2025.\"\n ],\n \"latest figures\": []\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**Worth a closer look.** Gemilang Harmoni Enterprise Sdn. Bhd. retails textiles and baju kurung, registered in Sarawak.\n\n* There are no accounts on record, so its financial health can't be judged.\n\nIt changed its name from Unity Industries Sdn. Bhd. in September 2025.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3t7AwiEwNtoitMnD0xnnR1g5wNbS0+htYvnhm+GXJA5HLXwCVJRC8jIEzfnfZH+0hArFvcjeRKDr/wg5u4TIYGoSUYjyttGPWx6zolJlSJIRbsc6PEh2yK3kbysSfbd6VwMouTngH1wOwajUGZaMI5Zvo18KSSw7QW1HXNbml0HJQTpZsFnj2Ej2Fn+EZOffZ3YwsonQ4mCW7yMskE="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798196672,
+  "id": "v00ua6yEKoTGjMcPt7WeoQc",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 65,
+   "prompt_tokens": 504,
+   "total_tokens": 569
+  }
+ },
+ "summary": "**Worth a closer look.** Gemilang Harmoni Enterprise Sdn. Bhd. retails textiles and baju kurung, registered in Sarawak.\n\n* There are no accounts on record, so its financial health can't be judged.\n\nIt changed its name from Unity Industries Sdn. Bhd. in September 2025."
+}

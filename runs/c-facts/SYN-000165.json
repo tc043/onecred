@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"One or two points to note\",\n \"company\": \"Teguh Kirana Freight Sdn. Bhd.\",\n \"business\": \"Last-mile parcel delivery across Kuching\",\n \"industry\": \"Logistics\",\n \"state\": \"Pulau Pinang\",\n \"main warnings\": [],\n \"smaller points\": [\n  \"It has RM0.99 of short-term assets for every RM1 due within a year, down from RM1.83 in FY2022.\"\n ],\n \"latest figures\": [\n  \"Sales were RM21.52 million in FY2024, up 43% from FY2023.\",\n  \"Profit after tax was RM913,861.\",\n  \"Cash was RM1.58 million.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**One or two points to note.** Teguh Kirana Freight Sdn. Bhd. runs last-mile parcel delivery across Kuching, registered in Pulau Pinang.\n- It has RM0.99 of short-term assets for every RM1 due within a year, down from RM1.83 in FY2022.\nIn FY2024, sales were RM21.52 million, profit after tax was RM913,861, and cash was RM1.58 million.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3vPhl6CeLI+rMBP1zahm8iGfiGchvlpYixY+GTploVOtJBv9MDRI4guc7uWd+IMBTg3SQC1agJAVtZ0Qu0yrwmXAMIDAiOljN8CBIfYpTfKEYSUj0k7Y9UlrlW9Li8+oqDRzbd/wO0vLu14twpiO9QwsYEL0AIxSVKsxi0FDWjbHjnHkcISi8rm3drmfYoc0poz2snrcCUyx1sqFFw="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798196735,
+  "id": "_U0ua4K7Lrmw_PUPmvuOGA",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 111,
+   "prompt_tokens": 566,
+   "total_tokens": 677
+  }
+ },
+ "summary": "**One or two points to note.** Teguh Kirana Freight Sdn. Bhd. runs last-mile parcel delivery across Kuching, registered in Pulau Pinang.\n- It has RM0.99 of short-term assets for every RM1 due within a year, down from RM1.83 in FY2022.\nIn FY2024, sales were RM21.52 million, profit after tax was RM913,861, and cash was RM1.58 million."
+}

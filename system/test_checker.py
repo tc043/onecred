@@ -34,6 +34,12 @@ ERRORS = {
     "sales down instead of up": lambda s: re.sub(r"(Sales were .*?), up ", r"\1, down ", s, count=1),
     "made-up date for an outcome": lambda s: re.sub(r"Judgment was entered", "Judgment was entered in 2024", s, count=1),
     "profit and cash swapped": swap_profit_and_cash,
+    "false comparison": swap("more than the RM", "less than the RM"),
+    "latest audit called bad": swap("The latest audit was clean.", "The latest audit had a disclaimer."),
+    "small owner said to own most": lambda s: s + " A director appointed in 2025 owns most of the company."
+        if "appointed in 2025" not in s else s,
+    "made-up open petition": lambda s: s + " There is a pending winding-up petition."
+        if "petition" not in s else s,
     "company sued, told as the one suing": swap("Judgment was entered against it", "It won a judgment"),
 }
 

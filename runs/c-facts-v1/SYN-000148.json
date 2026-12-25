@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"Worth a closer look\",\n \"company\": \"Indah Prima Medical Sdn. Bhd.\",\n \"business\": \"Community pharmacy and health supplements\",\n \"industry\": \"Healthcare\",\n \"state\": \"Kelantan\",\n \"main warnings\": [\n  \"It lost RM1.08 million in FY2024, its third loss in a row, and its day-to-day business used up RM818,980 of cash. It had RM547,001 of cash left.\"\n ],\n \"smaller points\": [\n  \"It has RM0.83 of short-term assets for every RM1 due within a year, down from RM1.27 in FY2022.\"\n ],\n \"latest figures\": [\n  \"Sales were RM4.84 million in FY2024, down 9% from FY2023.\",\n  \"Loss after tax was RM1.08 million.\",\n  \"Cash was RM547,001.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**Worth a closer look.** Indah Prima Medical Sdn. Bhd. operates a community pharmacy and sells health supplements in Kelantan.\n\n* It lost RM1.08 million in FY2024, its third loss in a row, and its day-to-day business used up RM818,980 of cash. It had RM547,001 of cash left.\n\nIt has RM0.83 of short-term assets for every RM1 due within a year, down from RM1.27 in FY2022.\nSales were RM4.84 million in FY2024, with a loss after tax of RM1.08 million and RM547,001 of cash.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3s3A9ArjZejT+qXFUQOzTdbdU2Ks1BoS0xJ+GD3Yh1QNx3Hx5NQGaCoSMkCenIqkoVeToWkrSLfc6Oj1VO+r0h7RhpLu1b3heAQi9xNneUAb5oCnVg+9bUEccqp3USVOklhCdsqp7ms5/MHtGT3PuWv/pjJ5zclVbFmbrvzE2CE13aV3bDc4cBWKRWY1VBiePMwFpFHREDYKNgG60E="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798196621,
+  "id": "iU0ua4K1EvqN39IP5t3o8AE",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 161,
+   "prompt_tokens": 546,
+   "total_tokens": 707
+  }
+ },
+ "summary": "**Worth a closer look.** Indah Prima Medical Sdn. Bhd. operates a community pharmacy and sells health supplements in Kelantan.\n\n* It lost RM1.08 million in FY2024, its third loss in a row, and its day-to-day business used up RM818,980 of cash. It had RM547,001 of cash left.\n\nIt has RM0.83 of short-term assets for every RM1 due within a year, down from RM1.27 in FY2022.\nSales were RM4.84 million in FY2024, with a loss after tax of RM1.08 million and RM547,001 of cash."
+}
