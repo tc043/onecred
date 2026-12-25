@@ -1,0 +1,30 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "Below is a JSON list of business descriptions from Malaysian company records. Some are in Malay.\nReturn only a JSON object with one entry for each description that is in Malay: the original text as the key and a plain English translation as the value. Keep place names. Do not add anything that is not in the original. Leave out descriptions that are already in English.\n\n[\n \"Accounting, tax and company secretarial services\",\n \"Architectural design and planning services\",\n \"Boutique hotel in Kota Kinabalu\",\n \"Boutique hotel in Kuantan\",\n \"Boutique hotel in Penang\",\n \"Boutique hotel in the Klang Valley\",\n \"Cloud hosting and managed IT services\",\n \"Cold chain transport and storage of frozen goods\",\n \"Community pharmacy and health supplements\",\n \"Dental clinic and orthodontic services\",\n \"Farmasi komuniti dan makanan tambahan\",\n \"Halal catering for corporate events and weddings\",\n \"Home nursing care for the elderly\",\n \"Hotel butik di Kuching\",\n \"Kedai runcit barangan keperluan harian\",\n \"Kerja-kerja kejuruteraan awam jalan dan saliran\",\n \"Last-mile parcel delivery across Kuching\",\n \"Management consulting for SMEs\",\n \"Manufacture of furniture from rubberwood\",\n \"Manufacture of plastic packaging for food products\",\n \"Mengusahakan kedai kopi dan kafe di Penang\",\n \"Mobile app development for e-commerce clients\",\n \"Oil palm plantation and fresh fruit bunch supply\",\n \"Online retail of baby products and toys\",\n \"Pembangunan perisian perakaunan untuk perniagaan kecil\",\n \"Pengeluaran roti dan kek untuk kedai runcit\",\n \"Pengubahsuaian dan kerja dalaman pejabat\",\n \"Perkhidmatan jagaan warga emas di rumah\",\n \"Perunding pengurusan untuk PKS\",\n \"Precision machining of metal parts for electronics\",\n \"Professional training courses in accounting and finance\",\n \"Renovation and interior fit-out for offices\",\n \"Retail of mobile phones and accessories in Kuantan\",\n \"Retail of textiles and baju kurung\",\n \"Software development for small business accounting\",\n \"Tadika swasta dan taska di Johor Bahru\",\n \"Travel agency for umrah and inbound tourism\",\n \"Tuition centre for primary and secondary students\",\n \"Wholesale distribution of frozen food to restaurants\"\n]",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\n \"Farmasi komuniti dan makanan tambahan\": \"Community pharmacy and health supplements\",\n \"Hotel butik di Kuching\": \"Boutique hotel in Kuching\",\n \"Kedai runcit barangan keperluan harian\": \"Grocery store for daily essentials\",\n \"Kerja-kerja kejuruteraan awam jalan dan saliran\": \"Civil engineering works for roads and drainage\",\n \"Mengusahakan kedai kopi dan kafe di Penang\": \"Operating a coffee shop and cafe in Penang\",\n \"Pembangunan perisian perakaunan untuk perniagaan kecil\": \"Accounting software development for small businesses\",\n \"Pengeluaran roti dan kek untuk kedai runcit\": \"Production of bread and cakes for grocery stores\",\n \"Pengubahsuaian dan kerja dalaman pejabat\": \"Office renovation and interior work\",\n \"Perkhidmatan jagaan warga emas di rumah\": \"Elderly home care services\",\n \"Perunding pengurusan untuk PKS\": \"Management consultants for SMEs\",\n \"Retail of textiles and baju kurung\": \"Retail of textiles and baju kurung\",\n \"Tadika swasta dan taska di Johor Bahru\": \"Private kindergarten and nursery in Johor Bahru\"\n}",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3ujzqZF8ynzTfsxTYu6Qh+y16fCJkberLpMf3sGpi7MiNiRyGZXtL+9c5EcXXXV3mMB7V9y0foLfGmtoqrJ+TZD/elf1uCpkGH7v+2tl4ffl5PvbVyFw9rFfGcyabUmnV5vEZWvPk2UNkmgk4PDTJXbfLE1x3KLYMjDzuKOyMoa3FJsAOQVbadfSlYVfIBSnCJhUMzqvyzXAJm9OUo="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798197469,
+  "id": "2FAua6q_Ntn5jrEP_ruMiAU",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 253,
+   "prompt_tokens": 507,
+   "total_tokens": 760
+  }
+ }
+}

@@ -42,3 +42,15 @@ One reader (me), 8 companies outside the labelled set, sides shuffled, versions 
 
 - In all 5 pairs where A won, C had left out the change in sales. In the one pair where C kept it, the result was "no real difference". No reasons were written down, so this may not be why. The other visible difference is that A has headings.
 - 8 pairs and one reader show a preference, not proof.
+
+## Version D, the final one
+
+Version A's code, plus English translations of the 11 different Malay business descriptions (12 companies). The translations came from `gemini-3.5-flash-lite` in one request and are all in `system/translations.json`. The opening line now also says "Registered in ...", because many companies work in a different state from the one they are registered in.
+
+| | 12 tuning companies | 12 held-back companies |
+|---|---|---|
+| Missed warnings | 0 of 12 | 0 of 10 |
+| Statements that don't fit the record | 0 | 0 |
+| Wrong seriousness | 0 | 0 |
+
+The checker found nothing wrong in all 50. These scores carry the same warning as version A's: the code and the answer key share the same thinking. D itself was not in the blind read; A was.
