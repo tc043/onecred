@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: the heading **Main warnings** on its own line, then a bullet for each, most serious first.\n3. If there are smaller points: the heading **Also worth knowing** on its own line, then a bullet for each.\n4. If there are accounts: the latest year's sales, how much sales changed from the year before, profit or loss, and cash.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"Worth a closer look\",\n \"company\": \"Mega Mutiara Catering Sdn. Bhd.\",\n \"business\": \"Pengeluaran roti dan kek untuk kedai runcit\",\n \"industry\": \"Food & Beverage\",\n \"state\": \"Pulau Pinang\",\n \"main warnings\": [\n  \"It lost RM4.47 million in FY2024, its third loss in a row, and its day-to-day business used up RM4.46 million of cash. It had RM6.86 million of cash left.\"\n ],\n \"smaller points\": [],\n \"latest figures\": [\n  \"Sales were RM32.08 million in FY2024, down 6% from FY2023.\",\n  \"Loss after tax was RM4.47 million.\",\n  \"Cash was RM6.86 million.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**Worth a closer look.** Mega Mutiara Catering Sdn. Bhd., registered in Pulau Pinang, makes bread and cakes for grocery stores.\n\n**Main warnings**\n* It lost RM4.47 million in FY2024, its third consecutive loss, while its day-to-day business used RM4.46 million of cash, leaving RM6.86 million.\n\n* Sales were RM32.08 million in FY2024, down 6% from FY2023. Loss after tax was RM4.47 million, and cash was RM6.86 million.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3uRNyhP2PLGu/ktk96gaH8maGsXAG11rWA4zT0h7mSfJzKlb+Hf2KM9+Yq8nU72y5fX+2EB28UGuv3JNLvG12+QkyW6gmmqyFLHfEvVxTS++CegM/gpqQvdO//d6KAqSqFMj6C29qn1WxELbhjVQSziidTPrgSEGt1DHuJKtv4D8hibntgOiOzsFuuLc4Zx4UFFL5ghJ+DpPUaVe10="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798198694,
+  "id": "o1Uua8LrJ57UjrEPio_u8Ac",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 132,
+   "prompt_tokens": 612,
+   "total_tokens": 744
+  }
+ },
+ "summary": "**Worth a closer look.** Mega Mutiara Catering Sdn. Bhd., registered in Pulau Pinang, makes bread and cakes for grocery stores.\n\n**Main warnings**\n* It lost RM4.47 million in FY2024, its third consecutive loss, while its day-to-day business used RM4.46 million of cash, leaving RM6.86 million.\n\n* Sales were RM32.08 million in FY2024, down 6% from FY2023. Loss after tax was RM4.47 million, and cash was RM6.86 million."
+}

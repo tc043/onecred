@@ -3,6 +3,7 @@
   python -m system.generate models                     list the models the key can use
   python -m system.generate b-raw <model> [tune|final|all]     B: the model reads the raw record
   python -m system.generate c-facts <model> [tune|final|all]   C: the model reads the facts found by facts.py
+  python -m system.generate c2-facts <model> [tune|final|all]  C2: C again, asked for the sales change
 
 Every reply is saved in runs/, and a company that already has one is never asked for again.
 """
@@ -57,16 +58,25 @@ def prompt_b(company: dict) -> str:
     return f"{STYLE}{RULES}\nThe record, as of 31 December 2025, amounts in RM:\n{json.dumps(company, ensure_ascii=False)}"
 
 
-def prompt_c(company: dict) -> str:
+# C2: the second try, after the blind read. It asks for the sales change and uses the same headings as the code version.
+STYLE_C2 = STYLE.replace(
+    "2. If there are main warnings: a bullet for each, most serious first.\n3. If there are smaller points: one short sentence for each.\n"
+    "4. One sentence with the latest year's sales, profit or loss, and cash, if there are accounts.",
+    "2. If there are main warnings: the heading **Main warnings** on its own line, then a bullet for each, most serious first.\n"
+    "3. If there are smaller points: the heading **Also worth knowing** on its own line, then a bullet for each.\n"
+    "4. If there are accounts: the latest year's sales, how much sales changed from the year before, profit or loss, and cash.")
+
+
+def prompt_c(company: dict, style: str = STYLE) -> str:
     facts, p = find_facts(company), company["profile"]
     given = {"opening phrase": verdict(facts), "company": p["companyName"], "business": p["natureOfBusiness"],
              "industry": p["industry"], "state": p["state"], "main warnings": facts["main"],
              "smaller points": facts["brief"], "latest figures": key_figures(company)}
-    return (f"{STYLE}\nThe facts below have been checked against the company's record. Include every main warning and "
+    return (f"{style}\nThe facts below have been checked against the company's record. Include every main warning and "
             f"every smaller point, and add nothing else:\n{json.dumps(given, ensure_ascii=False, indent=1)}")
 
 
-PROMPTS = {"b-raw": prompt_b, "c-facts": prompt_c}
+PROMPTS = {"b-raw": prompt_b, "c-facts": prompt_c, "c2-facts": lambda company: prompt_c(company, STYLE_C2)}
 
 
 def call(path: str, body: dict | None = None) -> dict:

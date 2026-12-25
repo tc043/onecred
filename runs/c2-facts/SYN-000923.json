@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: the heading **Main warnings** on its own line, then a bullet for each, most serious first.\n3. If there are smaller points: the heading **Also worth knowing** on its own line, then a bullet for each.\n4. If there are accounts: the latest year's sales, how much sales changed from the year before, profit or loss, and cash.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"Worth a closer look\",\n \"company\": \"Everbright Mega Kopi Sdn. Bhd.\",\n \"business\": \"Halal catering for corporate events and weddings\",\n \"industry\": \"Food & Beverage\",\n \"state\": \"Kuala Lumpur\",\n \"main warnings\": [\n  \"Sales fell 39% between FY2022 and FY2024, and profit fell 94%, from RM2.58 million to RM164,641.\"\n ],\n \"smaller points\": [],\n \"latest figures\": [\n  \"Sales were RM31.63 million in FY2024, down 23% from FY2023.\",\n  \"Profit after tax was RM164,641.\",\n  \"Cash was RM2.92 million.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**Worth a closer look.** Everbright Mega Kopi Sdn. Bhd. provides halal catering for corporate events and weddings, registered in Kuala Lumpur.\n\n**Main warnings**\n* Sales fell 39% between FY2022 and FY2024, and profit fell 94%, from RM2.58 million to RM164,641.\n\n* Sales were RM31.63 million in FY2024, down 23% from FY2023. Profit after tax was RM164,641. Cash was RM2.92 million.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3v+KGSoL7IFrpP+g3ThF0RAnpNVQ7KcLjVfBtog4oyDoiq6EGCfxTttUYXTybjIAW93YjpCB8py2JmghxCTaLPSEQIvuCMrNw84IfjOCZ6G4uoX29eHaeRBdmyH9zE33eEaJsg1IIupjEaAv/DDTvnAFIpV21EiAtDIopxLe+zVVLgKAwOLPY2k+4t9Sogwe1ceIzvfdf1Qplhdopw="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798198715,
+  "id": "ulUua5akKJ_0jMcPmNz64Ao",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 131,
+   "prompt_tokens": 602,
+   "total_tokens": 733
+  }
+ },
+ "summary": "**Worth a closer look.** Everbright Mega Kopi Sdn. Bhd. provides halal catering for corporate events and weddings, registered in Kuala Lumpur.\n\n**Main warnings**\n* Sales fell 39% between FY2022 and FY2024, and profit fell 94%, from RM2.58 million to RM164,641.\n\n* Sales were RM31.63 million in FY2024, down 23% from FY2023. Profit after tax was RM164,641. Cash was RM2.92 million."
+}

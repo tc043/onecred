@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: the heading **Main warnings** on its own line, then a bullet for each, most serious first.\n3. If there are smaller points: the heading **Also worth knowing** on its own line, then a bullet for each.\n4. If there are accounts: the latest year's sales, how much sales changed from the year before, profit or loss, and cash.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"One or two points to note\",\n \"company\": \"Everbright Murni Plastik Sdn. Bhd.\",\n \"business\": \"Precision machining of metal parts for electronics\",\n \"industry\": \"Manufacturing\",\n \"state\": \"Pulau Pinang\",\n \"main warnings\": [],\n \"smaller points\": [\n  \"It has RM1.00 of short-term assets for every RM1 due within a year.\"\n ],\n \"latest figures\": [\n  \"Sales were RM11.48 million in FY2024, up 39% from FY2023.\",\n  \"Profit after tax was RM578,277.\",\n  \"Cash was RM1.98 million.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**One or two points to note.** Everbright Murni Plastik Sdn. Bhd., registered in Pulau Pinang, does precision machining of metal parts for electronics.\n\n**Also worth knowing**\n* It has RM1.00 of short-term assets for every RM1 due within a year in FY2024.\n\n* Sales were RM11.48 million in FY2024, up 39% from FY2023.\n* Profit after tax was RM578,277.\n* Cash was RM1.98 million.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqMBCqABAVjVB3tV3kexG3IOmeb0j1fiGj/JcQkyQpmhGECA6aO3+N6pl9lRke7SfYGOckTfnJvMO1rEeynd8HNHNwHd/V7eoOEjmREd57ZsqrpPVJhcRC0nNLpGLpiiPdfhxl4KjKsH5BLCoHBBWoAS03QT49YXW3/qIOsX6mKUdx8QYW0QrJhxrUY5e2Mi+UU4+UgO9+ZEClOjvdA2dJtGL9++dg=="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798198779,
+  "id": "-1Uua7OJDruCjMcPysjjoA4",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 124,
+   "prompt_tokens": 581,
+   "total_tokens": 705
+  }
+ },
+ "summary": "**One or two points to note.** Everbright Murni Plastik Sdn. Bhd., registered in Pulau Pinang, does precision machining of metal parts for electronics.\n\n**Also worth knowing**\n* It has RM1.00 of short-term assets for every RM1 due within a year in FY2024.\n\n* Sales were RM11.48 million in FY2024, up 39% from FY2023.\n* Profit after tax was RM578,277.\n* Cash was RM1.98 million."
+}

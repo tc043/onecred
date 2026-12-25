@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: the heading **Main warnings** on its own line, then a bullet for each, most serious first.\n3. If there are smaller points: the heading **Also worth knowing** on its own line, then a bullet for each.\n4. If there are accounts: the latest year's sales, how much sales changed from the year before, profit or loss, and cash.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"Worth a closer look\",\n \"company\": \"Jaya Prima Travel Sdn. Bhd.\",\n \"business\": \"Travel agency for umrah and inbound tourism\",\n \"industry\": \"Hospitality\",\n \"state\": \"Kuala Lumpur\",\n \"main warnings\": [\n  \"It lost RM7.52 million in FY2024, its third loss in a row, and its day-to-day business used up RM5.94 million of cash. It had RM5.17 million of cash left.\"\n ],\n \"smaller points\": [\n  \"It has RM0.81 of short-term assets for every RM1 due within a year, down from RM1.13 in FY2022.\"\n ],\n \"latest figures\": [\n  \"Sales were RM43.29 million in FY2024, down 7% from FY2023.\",\n  \"Loss after tax was RM7.52 million.\",\n  \"Cash was RM5.17 million.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**Worth a closer look.** Jaya Prima Travel Sdn. Bhd. is a travel agency for umrah and inbound tourism registered in Kuala Lumpur.\n\n**Main warnings**\n* It lost RM7.52 million in FY2024 (its third consecutive loss), and its day-to-day business used up RM5.94 million of cash, leaving RM5.17 million.\n\n**Also worth knowing**\n* It has RM0.81 of short-term assets for every RM1 due within a year, down from RM1.13 in FY2022.\n\nSales were RM43.29 million in FY2024, down 7% from FY2023. Loss after tax was RM7.52 million. Cash was RM5.17 million.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3sBsAe2lOjAR3T3f2Whw+Nry6ojgJ80b7VhcAAgF9pZb4sg0xRNRzoacojEuj9A7DBvEyLALETo58EvrhhqT83YQWJ4OW2Zm4CW7Tk4bDg3vGXAfENQweJfztvxdwQhOhMgJz2AOS0SzkI05eDnYBAtpDgzoTWKkmKq8QV/rIvI3L0oXzlFL/BrFp+3GOjSJkOwgL4+DLgyelCR1TQ="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798198650,
+  "id": "eVUua828EpnM-sAP2Yj1yAI",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 173,
+   "prompt_tokens": 646,
+   "total_tokens": 819
+  }
+ },
+ "summary": "**Worth a closer look.** Jaya Prima Travel Sdn. Bhd. is a travel agency for umrah and inbound tourism registered in Kuala Lumpur.\n\n**Main warnings**\n* It lost RM7.52 million in FY2024 (its third consecutive loss), and its day-to-day business used up RM5.94 million of cash, leaving RM5.17 million.\n\n**Also worth knowing**\n* It has RM0.81 of short-term assets for every RM1 due within a year, down from RM1.13 in FY2022.\n\nSales were RM43.29 million in FY2024, down 7% from FY2023. Loss after tax was RM7.52 million. Cash was RM5.17 million."
+}

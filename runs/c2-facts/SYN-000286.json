@@ -1,0 +1,31 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt": "You write short summaries for a team that vets companies before choosing them as suppliers or project partners. After about 20 seconds the reader should know whether to look closer, and why.\n\nWrite in Markdown, in this order:\n1. One bold opening phrase, exactly one of: **Worth a closer look.** / **One or two points to note.** / **Nothing stands out.** After it, on the same line, say in one sentence what the company does and where. Translate Malay into English.\n2. If there are main warnings: the heading **Main warnings** on its own line, then a bullet for each, most serious first.\n3. If there are smaller points: the heading **Also worth knowing** on its own line, then a bullet for each.\n4. If there are accounts: the latest year's sales, how much sales changed from the year before, profit or loss, and cash.\n\nRules:\n- Use only what you are given. Never guess a cause, a motive or an outcome.\n- Copy amounts exactly or round them like RM1.23 million. Always write RM before an amount.\n- Court dates are filing dates. Never say when a case was settled, withdrawn or decided.\n- Plain English, no jargon or ratios without their meaning. At most 120 words.\n- Say what to check, never \"approve\", \"reject\", \"safe\" or \"avoid\".\n- If nothing stands out, say so. Do not invent concerns.\n- The state is where the company is registered. The business may run somewhere else, so write \"registered in Selangor\".\n- Give each warning or point in terms of this company: what happened, how much and when. Do not just repeat a rule.\n- Before you say one amount is more or less than another, check it.\n\nThe facts below have been checked against the company's record. Include every main warning and every smaller point, and add nothing else:\n{\n \"opening phrase\": \"Worth a closer look\",\n \"company\": \"Cahaya Seri Catering Sdn. Bhd.\",\n \"business\": \"Wholesale distribution of frozen food to restaurants\",\n \"industry\": \"Food & Beverage\",\n \"state\": \"Sabah\",\n \"main warnings\": [\n  \"A winding-up petition (a court request to shut it down) over RM355,900, filed in September 2022, is still open.\"\n ],\n \"smaller points\": [\n  \"Judgment was entered against it in 1 other court case, for RM97,600.\",\n  \"1 other court case against it is still open, for RM110,600.\",\n  \"The FY2023 accounts are missing.\"\n ],\n \"latest figures\": [\n  \"Sales were RM4.42 million in FY2024, up 5% from FY2022.\",\n  \"Profit after tax was RM178,923.\",\n  \"Cash was RM304,883.\"\n ]\n}",
+ "reply": {
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "**Worth a closer look.** Cahaya Seri Catering Sdn. Bhd., registered in Sabah, is a wholesale distributor of frozen food to restaurants.\n\n**Main warnings**\n* A court request to shut it down over RM355,900, filed in September 2022, is still open.\n\n**Also worth knowing**\n* Judgment was entered against it in one other court case, for RM97,600.\n* One other court case against it is still open, for RM110,600.\n* The FY2023 accounts are missing.\n\n**Accounts**\nFY2024 sales were RM4.42 million, up 5% from FY2022. Profit after tax was RM178,923. Cash was RM304,883.",
+     "extra_content": {
+      "google": {
+       "thought_signature": "EqQBCqEBAVjVB3vGDuESBHHzPFqoTB/g1Hnfbi6BSQl3TJpHwX1Qywl5jui2/7ibn6oa1MCwOs21NGeh1h9tNN1ejMTQKLC5ghT/wwUXkXT22W9mh7cGvCPlovejWLzmiL0UlaIXbciX0IoUGxKNH6XUVMjpz23zTkDQf3NPWHK412Z29yoiqUlXCyqTamluvG6VBtWe/IeCysgjx9gulLkBUPTwb7c="
+      }
+     },
+     "role": "assistant"
+    }
+   }
+  ],
+  "created": 1798198660,
+  "id": "gVUua-n8MLK-39IPmfvs8Q0",
+  "model": "gemini-3.5-flash-lite",
+  "object": "chat.completion",
+  "usage": {
+   "completion_tokens": 181,
+   "prompt_tokens": 656,
+   "total_tokens": 837
+  }
+ },
+ "summary": "**Worth a closer look.** Cahaya Seri Catering Sdn. Bhd., registered in Sabah, is a wholesale distributor of frozen food to restaurants.\n\n**Main warnings**\n* A court request to shut it down over RM355,900, filed in September 2022, is still open.\n\n**Also worth knowing**\n* Judgment was entered against it in one other court case, for RM97,600.\n* One other court case against it is still open, for RM110,600.\n* The FY2023 accounts are missing.\n\n**Accounts**\nFY2024 sales were RM4.42 million, up 5% from FY2022. Profit after tax was RM178,923. Cash was RM304,883."
+}
