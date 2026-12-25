@@ -14,6 +14,7 @@
 6. The latest audit was not clean. `[proposed]`
 7. There are no financials, so its financial health can't be judged. `[proposed]`
 8. A recent court claim bigger than the company's equity, even if it was settled. `[proposed: both AIs flagged SYN-000397]`
+9. Sales have collapsed and profit is almost gone, even if it isn't losing money yet. `[mine: SYN-000511]` In code: sales down 30% or more across the accounts, and profit under 1% of sales. `[proposed cut-offs]`
 
 ## Brief mention: one short line
 
@@ -22,6 +23,9 @@
 3. Any other pending case or judgment against it. `[proposed]`
 4. A missing financial year. Never call a two-year change "year on year". `[proposed]`
 5. Directors who own most of the company were appointed in the past year. `[proposed: raised by Gemini]`
+6. Back in profit after earlier losses. `[proposed]`
+7. Only one year of accounts. `[proposed]`
+8. Changed its name in the past year. `[proposed]`
 
 ## Leave out
 

@@ -10,7 +10,9 @@ CHANGES = {
     "SYN-001969": ({}, "Verdict stays 'nothing'. Gemini's only point is a small settled case, which the rubric leaves out."),
     "SYN-000217": ({}, "Verdict stays 'small'. My rule: an older audit problem followed by clean accounts is a brief mention."),
     "SYN-001569": ({}, "Verdict stays 'small'. Same rule as SYN-000217."),
-    "SYN-000511": ({"verdict": None}, "Undecided: Claude says small, Gemini says serious."),
+    "SYN-000511": ({"verdict": "serious", "brief": [],
+                    "must": ["Sales down 33% in two years and profit almost gone, RM4k from RM45k"]},
+                   "Claude said small, Gemini said serious. My call: main warning."),
     "SYN-000397": ({"must": [
         "Tenancy judgment of RM721,100, more than its RM633,147 cash",
         "RM7.43m debt claim filed in November 2025 and since settled, about three times its equity; "

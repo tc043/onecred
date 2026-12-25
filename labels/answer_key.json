@@ -125,15 +125,15 @@
  },
  {
   "registrationNumber": "SYN-000511",
-  "verdict": null,
-  "must": [],
-  "brief": [
+  "verdict": "serious",
+  "must": [
    "Sales down 33% in two years and profit almost gone, RM4k from RM45k"
   ],
+  "brief": [],
   "split": "tune",
   "claudeVerdict": "small",
   "geminiVerdict": "serious",
-  "note": "Undecided: Claude says small, Gemini says serious."
+  "note": "Claude said small, Gemini said serious. My call: main warning."
  },
  {
   "registrationNumber": "SYN-000397",
