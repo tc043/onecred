@@ -36,6 +36,7 @@
 ## Always
 
 - Every claim matches the record. `[proposed]`
+- Say how much sales changed from the year before. `[mine: from the blind read]`
 - Court dates are filing dates. Never say when a case was settled or decided. `[proposed]`
 - If nothing stands out, say so. Don't invent concerns. `[proposed]`
 - Say what to check, not "approve" or "reject". `[proposed]`

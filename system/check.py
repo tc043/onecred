@@ -200,6 +200,15 @@ def covered(item: str, summary: str, any_amount: bool = False) -> bool:
     return any(abs(a - b) <= max(sa, sb) for a, sa in wanted[:1] for b, sb in amounts(summary))
 
 
+def drops_sales_change(summary: str, company: dict) -> bool:
+    """The blind read showed readers want this, and version C kept leaving it out."""
+    years = company["financials"]["years"]
+    if len(years) < 2:
+        return False
+    change = years[-1]["statements"]["revenue"] / years[-2]["statements"]["revenue"] - 1
+    return f"{abs(change):.0%}" not in summary
+
+
 def said_verdict(summary: str) -> str | None:
     head = summary[:80].lower()
     return next((v for words, v in VERDICTS.items() if words in head), None)
@@ -208,7 +217,7 @@ def said_verdict(summary: str) -> str | None:
 def score(summaries: dict[str, str], split: str) -> dict:
     companies = load_companies()
     key = [k for k in json.loads((ROOT / "labels" / "answer_key.json").read_text(encoding="utf-8")) if k["split"] == split]
-    out = {"companies": 0, "wrong": [], "must": 0, "missed": [], "no_amount": [], "false_alarms": [], "too_mild": [], "words": 0}
+    out = {"companies": 0, "wrong": [], "must": 0, "missed": [], "no_amount": [], "false_alarms": [], "too_mild": [], "no_change": [], "words": 0}
     for k in key:
         n = k["registrationNumber"]
         if n not in summaries:
@@ -217,6 +226,8 @@ def score(summaries: dict[str, str], split: str) -> dict:
         out["companies"] += 1
         out["words"] += len(s.split())
         out["wrong"] += [f"{n}: {p}" for p in accuracy(s, companies[n])]
+        if drops_sales_change(s, companies[n]):
+            out["no_change"].append(n)
         out["must"] += len(k["must"])
         for item in k["must"]:
             if not covered(item, s):
@@ -240,7 +251,8 @@ def main() -> None:
     print(f"{version} on the {r['companies']} '{split}' companies, {r['words'] // max(1, r['companies'])} words on average")
     print(f"  Missed warnings: {len(r['missed'])} of {r['must']}")
     print(f"  Mentioned, but without the key amount: {len(r['no_amount'])} of {r['must']}")
-    for label, name in [("Things that don't fit the record", "wrong"), ("False alarms", "false_alarms"), ("Too mild", "too_mild")]:
+    for label, name in [("Things that don't fit the record", "wrong"), ("False alarms", "false_alarms"), ("Too mild", "too_mild"),
+                        ("Leaves out how much sales changed", "no_change")]:
         print(f"  {label}: {len(r[name])}")
     for name in ("wrong", "missed", "no_amount", "false_alarms", "too_mild"):
         for line in r[name]:

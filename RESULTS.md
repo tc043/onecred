@@ -40,7 +40,7 @@ One reader (me), 8 companies outside the labelled set, sides shuffled, versions 
 |---|---|---|
 | 5 | 0 | 3 |
 
-- In all 5 pairs where A won, C had left out the change in sales. In the one pair where C kept it, the result was "no real difference". No reasons were written down, so this may not be why. The other visible difference is that A has headings.
+- In all 5 pairs where A won, C had left out the change in sales. In the one pair where C kept it, the result was "no real difference". I wrote no reasons down at the time, but afterwards, when Claude pointed out the missing sales change, I confirmed that was what I had noticed. A also has headings, which may have helped.
 - 8 pairs and one reader show a preference, not proof.
 
 ## Version D, the final one
